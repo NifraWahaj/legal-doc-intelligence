@@ -1,0 +1,34 @@
+{
+  "a1d176a4-72d5-4ab1-a246-9b2c87fd7cc9": {
+    "id": "a1d176a4-72d5-4ab1-a246-9b2c87fd7cc9",
+    "filename": "nda.pdf",
+    "pages": 2,
+    "chunks": 2,
+    "size_bytes": 1566,
+    "uploaded_at": "2026-07-04T22:08:40.853401+00:00"
+  },
+  "e086eed8-dcc6-4b15-a86f-4be739ceb5cf": {
+    "id": "e086eed8-dcc6-4b15-a86f-4be739ceb5cf",
+    "filename": "Commercial_Lease_Agreement.pdf",
+    "pages": 3,
+    "chunks": 5,
+    "size_bytes": 6746,
+    "uploaded_at": "2026-07-04T22:14:25.458269+00:00"
+  },
+  "f527ed01-4b3c-408a-9e78-06d667dacbad": {
+    "id": "f527ed01-4b3c-408a-9e78-06d667dacbad",
+    "filename": "Data_Processing_Agreement.pdf",
+    "pages": 3,
+    "chunks": 3,
+    "size_bytes": 6609,
+    "uploaded_at": "2026-07-04T22:14:30.245973+00:00"
+  },
+  "8e8b638d-1b6f-401a-8ba3-d6461fa4e296": {
+    "id": "8e8b638d-1b6f-401a-8ba3-d6461fa4e296",
+    "filename": "SaaS_Services_Agreement.pdf",
+    "pages": 3,
+    "chunks": 4,
+    "size_bytes": 6911,
+    "uploaded_at": "2026-07-04T22:14:39.619988+00:00"
+  }
+}

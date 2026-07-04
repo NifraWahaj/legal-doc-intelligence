@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    container_name: legal-doc-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - GROQ_MODEL=${GROQ_MODEL:-llama-3.3-70b-versatile}
+      - UPLOAD_DIR=/data/uploads
+      - CHROMA_DIR=/data/chroma_db
+    volumes:
+      # Persist uploaded PDFs and the ChromaDB index across restarts.
+      - ./uploads:/data/uploads
+      - ./chroma_db:/data/chroma_db
+    restart: unless-stopped
+
+# The React frontend runs separately with `npm run dev` (see README).
+# ChromaDB runs in-process inside the backend — no separate container needed.
