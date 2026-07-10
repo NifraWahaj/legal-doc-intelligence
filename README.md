@@ -17,7 +17,8 @@ cross-document comparison queries are supported.
 ---
 ## Demo
 
-<video src="" controls autoplay loop muted width="100%">
+<video src="https://github.com/user-attachments/assets/98466bb0-a607-431f-955e-96464ee3b1d1
+" controls autoplay loop muted width="100%">
 </video>
 
 Screen recording (no audio): Querying across multiple files, extracting cited source passages with page numbers, and viewing confidence metrics.
