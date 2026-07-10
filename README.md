@@ -1,4 +1,4 @@
-# ⚖️ Legal Document Intelligence Platform
+# Legal Document Intelligence Platform
 
 A RAG-powered platform to upload legal documents (contracts, NDAs, policies) and
 interrogate them in plain English. Every answer cites **exact source passages
@@ -13,6 +13,25 @@ cross-document comparison queries are supported.
 - **LLM:** Groq API (`llama-3.3-70b-versatile`)
 - **PDF parsing:** PyMuPDF (`fitz`)
 - **RAG orchestration:** LangChain
+
+---
+## Demo
+
+<video src="" controls autoplay loop muted width="100%">
+</video>
+
+Screen recording (no audio): Querying across multiple files, extracting cited source passages with page numbers, and viewing confidence metrics.
+
+
+## Screenshots
+
+**Ask questions across your whole document library:**
+
+![Landing view — document library and chat](screenshots/legal-doc-intelligence-1.png)
+
+**Every answer is grounded in exact source passages, with page numbers and a confidence badge:**
+
+![Cited answer with expandable source passages](screenshots/legal-doc-intelligence-2.png)
 
 ---
 

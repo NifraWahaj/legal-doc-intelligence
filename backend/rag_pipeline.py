@@ -67,17 +67,21 @@ class RagPipeline:
             pairs = [(question, h["text"]) for h in hits]
             try:
                 scores = reranker.predict(pairs)
+                # The MS MARCO cross-encoder outputs an unbounded ranking
+                # logit (roughly -12..+12), not a probability — squashing it
+                # through a raw sigmoid collapses most legit matches near 0.
+                # Use it only to order candidates; the displayed relevance
+                # score stays the embedding cosine similarity (bounded 0..1).
                 for h, s in zip(hits, scores):
-                    # Map raw logit to 0..1 for a stable confidence signal.
-                    h["rerank_score"] = 1.0 / (1.0 + pow(2.718281828, -float(s)))
-                hits = sorted(hits, key=lambda h: h["rerank_score"], reverse=True)
+                    h["cross_encoder_score"] = float(s)
+                hits = sorted(
+                    hits, key=lambda h: h["cross_encoder_score"], reverse=True
+                )
                 return hits[:top_k]
             except Exception:
                 pass
         # Fallback: embedding similarity ordering.
         hits = sorted(hits, key=lambda h: h["similarity"], reverse=True)
-        for h in hits:
-            h["rerank_score"] = h["similarity"]
         return hits[:top_k]
 
     # --- confidence -----------------------------------------------------
@@ -149,11 +153,11 @@ class RagPipeline:
                     "page": meta["page"],
                     "chunk_index": meta["chunk_index"],
                     "quote": h["text"],
-                    "score": round(float(h.get("rerank_score", h["similarity"])), 4),
+                    "score": round(float(h["similarity"]), 4),
                 }
             )
 
-        top_score = max(h.get("rerank_score", h["similarity"]) for h in ranked)
+        top_score = max(h["similarity"] for h in ranked)
         return {
             "answer": answer_text.strip(),
             "citations": citations,

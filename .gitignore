@@ -5,10 +5,10 @@ __pycache__/
 venv/
 env/
 *.egg-info/
-
 # Env
 .env
 backend/.env
+.claude
 
 # Node
 node_modules/
