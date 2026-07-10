@@ -200,7 +200,7 @@ make things up.
 
 ---
 
-## 🔒 Privacy
+## Privacy
 
 Your documents stay **on your machine**. PDFs are stored in local `./uploads`,
 and all embedding, indexing, and retrieval happen locally via ChromaDB and
