@@ -66,7 +66,19 @@ export default function ChatInterface({
       <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-5">
         {messages.length === 0 && !loading && (
           <div className="mx-auto mt-10 max-w-md text-center">
-            <div className="mb-2 text-3xl">⚖️</div>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              className="mx-auto mb-3 h-9 w-9 text-accent2"
+              stroke="currentColor"
+              strokeWidth="1.4"
+            >
+              <path
+                d="M12 3v18M12 3 6 6.5M12 3l6 3.5M4 7l3 6.5a3.2 3.2 0 0 0 6 0L10 7M14 7l3 6.5a3.2 3.2 0 0 0 6 0L20 7M4 21h16"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
             <h3 className="text-base font-medium text-slate-200">
               Ask your legal documents
             </h3>

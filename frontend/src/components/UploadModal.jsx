@@ -76,7 +76,19 @@ export default function UploadModal({ onClose, onUploaded }) {
             onClick={onClose}
             className="text-slate-500 hover:text-slate-200"
           >
-            ✕
+            <svg
+              viewBox="0 0 20 20"
+              fill="none"
+              className="h-4 w-4"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
+              <path
+                d="M5 5l10 10M15 5 5 15"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         </div>
 
